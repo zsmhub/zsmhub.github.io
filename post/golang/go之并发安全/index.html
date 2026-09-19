@@ -55,7 +55,7 @@
   <meta itemprop="description" content="并发实践 Go 的开发者极力推荐使用 Channel，不过，这两年，大家意识到，Channel 并不是处理并发问题的“银弹”，有时候使用并发原语更简单，而且不容易出错。">
   <meta itemprop="datePublished" content="2020-08-23T20:57:43+08:00">
   <meta itemprop="dateModified" content="2022-05-23T20:57:43+08:00">
-  <meta itemprop="wordCount" content="4458">
+  <meta itemprop="wordCount" content="4457">
   <meta itemprop="keywords" content="并发安全">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Go之并发安全">
@@ -147,7 +147,7 @@
         <div class="post-category">
             <a href="/categories/golang/"> golang </a>
             </div>
-          <span class="more-meta"> 约 4458 字 </span>
+          <span class="more-meta"> 约 4457 字 </span>
           <span class="more-meta"> 预计阅读 9 分钟 </span>
         
       </div>
@@ -260,8 +260,6 @@
 </span><span class="lnt">51
 </span><span class="lnt">52
 </span><span class="lnt">53
-</span><span class="lnt">54
-</span><span class="lnt">55
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="c1">// 并发执行任务示例</span>
@@ -287,14 +285,12 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// 遍历提交所有任务</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="nx">_</span><span class="p">,</span> <span class="nx">task</span> <span class="o">:=</span> <span class="k">range</span> <span class="nx">tasks</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nx">sem</span> <span class="o">&lt;-</span> <span class="kd">struct</span><span class="p">{}{}</span> <span class="c1">// 获取信号量</span>
 </span></span><span class="line"><span class="cl">        <span class="nx">wg</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="k">go</span> <span class="kd">func</span><span class="p">(</span><span class="nx">t</span> <span class="kd">func</span><span class="p">()</span> <span class="kt">error</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="k">defer</span> <span class="kd">func</span><span class="p">()</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">                <span class="o">&lt;-</span><span class="nx">sem</span>    <span class="c1">// 释放信号量</span>
-</span></span><span class="line"><span class="cl">                <span class="nx">wg</span><span class="p">.</span><span class="nf">Done</span><span class="p">()</span> <span class="c1">// 任务完成</span>
-</span></span><span class="line"><span class="cl">            <span class="p">}()</span>
+</span></span><span class="line"><span class="cl">            <span class="k">defer</span> <span class="nx">wg</span><span class="p">.</span><span class="nf">Done</span><span class="p">()</span> <span class="c1">// 任务完成</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">sem</span> <span class="o">&lt;-</span> <span class="kd">struct</span><span class="p">{}{}</span> <span class="c1">// 获取信号量</span>
+</span></span><span class="line"><span class="cl">            <span class="k">defer</span> <span class="kd">func</span><span class="p">()</span> <span class="p">{</span> <span class="o">&lt;-</span><span class="nx">sem</span> <span class="p">}()</span> <span class="c1">// 释放信号量</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">            <span class="c1">// 执行任务并捕获panic</span>
 </span></span><span class="line"><span class="cl">            <span class="k">defer</span> <span class="kd">func</span><span class="p">()</span> <span class="p">{</span>
