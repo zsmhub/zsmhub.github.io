@@ -14,7 +14,7 @@
       <link>https://zsmhub.github.io/post/database/tablestore/</link>
       <pubDate>Sun, 02 Aug 2020 10:13:11 +0800</pubDate>
       <guid>https://zsmhub.github.io/post/database/tablestore/</guid>
-      <description>&lt;h2 id=&#34;简介&#34;&gt;简介&lt;/h2&gt;&#xA;&lt;p&gt;表格存储（Tablestore）是阿里云自研的NoSQL多模型数据库，提供海量结构化数据存储以及快速的查询和分析服务。表格存储的分布式存储和强大的索引引擎能够支持PB级存储、千万TPS以及毫秒级延迟的服务能力。&lt;/p&gt;</description>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;可以使用 OceanBase 替代，支持分区，更简单易用。OceanBase 是一款由蚂蚁集团孵化、完全自主研发的原生分布式关系型数据库，支持高并发、海量数据的场景。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

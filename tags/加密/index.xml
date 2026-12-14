@@ -14,7 +14,7 @@
       <link>https://zsmhub.github.io/post/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%92%8C%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/</link>
       <pubDate>Wed, 02 Jan 2019 21:45:06 +0800</pubDate>
       <guid>https://zsmhub.github.io/post/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%92%8C%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/</guid>
-      <description>&lt;h2 id=&#34;对称加密算法&#34;&gt;对称加密算法&lt;/h2&gt;&#xA;&lt;h3 id=&#34;aes&#34;&gt;AES&lt;/h3&gt;&#xA;&lt;p&gt;高级加密标准（Advanced Encryption Standard，AES），在密码学中又称Rijndael 加密法，是美国联邦政府采用的一种区块加密标准。这个标准用来替代原先的DES（因为DES不安全了），已经被多方分析且广为全世界所使用。经过五年的甄选流程，高级加密标准由美国国家标准与技术研究院（NIST）于2001年11月26日发布于FIPS PUB 197，并在2002年5月26日成为有效的标准。2006年，高级加密标准已然成为对称密钥加密中最流行的算法之一。&lt;/p&gt;</description>
+      <description>&lt;h2 id=&#34;加密分类&#34;&gt;加密分类&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Sqids：短、可逆，但本质是混淆不是加密，有 salt 保护。如果有人拿到 salt 就能解码。输出短（比如 x7Kp2m），适合 URL。(Sqids是Hashids作者的现代重写)&lt;/li&gt;&#xA;&lt;li&gt;AES-GCM：真正加密，防篡改，但密文长。ID 1 加密后 base64url 大约 20+ 字符。每次加密结果不同（因为 nonce），意味着同一个 ID 会有多个 URL —— 这可能是缺点（不可缓存、链接不唯一）。&lt;/li&gt;&#xA;&lt;li&gt;AES-CTR/CBC + 固定 IV 或 HMAC 派生：可以做到确定性加密，同样的 ID 产生同样的密文。但固定 IV 有安全隐患。&lt;/li&gt;&#xA;&lt;li&gt;HMAC 派生 IV 的 AES-GCM 或 AES-SIV：确定性认证加密，同样的 ID 产生同样密文，安全。&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;对称加密算法&#34;&gt;对称加密算法&lt;/h2&gt;&#xA;&lt;h3 id=&#34;aes&#34;&gt;AES&lt;/h3&gt;&#xA;&lt;p&gt;高级加密标准（Advanced Encryption Standard，AES），在密码学中又称Rijndael 加密法，是美国联邦政府采用的一种区块加密标准。这个标准用来替代原先的DES（因为DES不安全了），已经被多方分析且广为全世界所使用。经过五年的甄选流程，高级加密标准由美国国家标准与技术研究院（NIST）于2001年11月26日发布于FIPS PUB 197，并在2002年5月26日成为有效的标准。2006年，高级加密标准已然成为对称密钥加密中最流行的算法之一。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

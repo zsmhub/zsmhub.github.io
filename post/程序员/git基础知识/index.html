@@ -399,7 +399,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">git branch -d test_branch <span class="c1"># 删除已合并的分支</span>
 </span></span><span class="line"><span class="cl">git branch -D test_branch <span class="c1"># 删除任意分支</span>
-</span></span><span class="line"><span class="cl">git branch <span class="p">|</span> grep <span class="s1">&#39;zsm_&#39;</span> <span class="p">|</span> xargs git branch -d <span class="c1"># 批量删除已合并分支 『xargs 是一个强有力的命令，它能够捕获一个命令的输出，然后传递给另外一个命令。』</span>
+</span></span><span class="line"><span class="cl">git branch <span class="p">|</span> grep <span class="s1">&#39;zsm_&#39;</span> <span class="p">|</span> xargs git branch -D <span class="c1"># 批量删除已合并分支 『xargs 是一个强有力的命令，它能够捕获一个命令的输出，然后传递给另外一个命令。』</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># 拉取远程分支的 2 种方式</span>
 </span></span><span class="line"><span class="cl">git fetch origin develop <span class="o">&amp;&amp;</span> git checkout develop <span class="c1"># 拉取develop远程分支到本地</span>
