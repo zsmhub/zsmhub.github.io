@@ -58,7 +58,7 @@ AI Agent = LLM&#43;Planning&#43;Feedback&#43;Tool use">
 AI Agent = LLM&#43;Planning&#43;Feedback&#43;Tool use">
   <meta itemprop="datePublished" content="2025-03-24T14:12:52+08:00">
   <meta itemprop="dateModified" content="2025-03-24T14:12:52+08:00">
-  <meta itemprop="wordCount" content="424">
+  <meta itemprop="wordCount" content="764">
   <meta itemprop="keywords" content="AI">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AI">
@@ -151,8 +151,8 @@ AI Agent = LLM&#43;Planning&#43;Feedback&#43;Tool use">
         <div class="post-category">
             <a href="/categories/ai/"> AI </a>
             </div>
-          <span class="more-meta"> 约 424 字 </span>
-          <span class="more-meta"> 预计阅读 1 分钟 </span>
+          <span class="more-meta"> 约 764 字 </span>
+          <span class="more-meta"> 预计阅读 2 分钟 </span>
         
       </div>
     </header>
@@ -164,6 +164,7 @@ AI Agent = LLM&#43;Planning&#43;Feedback&#43;Tool use">
   <ul>
     <li><a href="#ai-agent智能体">AI Agent（智能体）</a></li>
     <li><a href="#mcp">MCP</a></li>
+    <li><a href="#举个完整例子">举个完整例子</a></li>
   </ul>
 </nav>
   </div>
@@ -182,7 +183,95 @@ AI Agent = LLM&#43;Planning&#43;Feedback&#43;Tool use">
 </ul>
 <h2 id="mcp">MCP</h2>
 <p>模型上下文协议（Model Context Protocol，简称MCP）是一种开放协议，旨在标准化应用程序向大型语言模型（Large Language Models，简称LLMs）提供上下文的方式 。它如同一个<code>通用接口</code>，例如计算机上的<code>USB-C端口</code>，使得各种AI模型能够以统一的方式连接到不同的数据源和工具 。通过提供标准化的连接方式，MCP简化了集成过程，增强了互操作性，并促进了AI应用的可扩展性 。</p>
-
+<h2 id="举个完整例子">举个完整例子</h2>
+<ul>
+<li>
+<p>Agent：会思考、会动手的员工</p>
+</li>
+<li>
+<p>MCP：负责提供接口给Agent</p>
+</li>
+<li>
+<p>Skill：负责决定Agent怎么用</p>
+</li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">用户说：
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">“订单 <span class="m">123456</span> 还能退款吗？”
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">MCP 负责提供工具
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-  query_order ：查订单
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-  check_refund_rule ：查退款规则
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-  create_refund ：发起退款
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Skill 负责决定怎么用
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- 先调用  query_order 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- 再调用  check_refund_rule 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- 如果符合条件，就告诉用户可以申请
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- 如果要真正退款，必须先等用户确认
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">最简单的比喻
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- MCP：厨房里的锅、刀、冰箱，以及统一的摆放方式。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- Skill：菜谱，告诉厨师先洗菜、再切菜、最后炒菜。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- Agent：厨师。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">厨师不能只看菜谱，因为菜谱本身不能直接变出食材；但厨师也不能只拿到厨具，因为没有菜谱就不知道该做什么。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">所以：
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">MCP 提供能力，Skill 提供流程，Agent 负责理解用户并执行。
+</span></span></code></pre></td></tr></table>
+</div>
+</div>
     </div>
 
     <div class="post-copyright">

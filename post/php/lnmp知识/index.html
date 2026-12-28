@@ -18,7 +18,7 @@
 
 <meta name="author" content="" /><meta name="description" content="Install Linux 一键搭建 Lnmp 环境
 1 2 # 教程 https://github.com/licess/lnmp OR https://lnmp.org MacOs 一键搭建 Lnmp 环境
-1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 # 教程 https://github.com/yeszao/dnmp # 常用命令 $ cd ~/dnmp $ docker-compose build # 镜像构建 $ docker-compose up -d # 创建并且后台运行方式启动所有容器 $ docker-compose up -d nginx php mysql # 创建并且已后台运行的方式启动nginx、php、mysql容器 $ docker-compose start php # 启动服务 $ docker-compose stop php # 停止服务 $ docker-compose restart php # 重启服务 $ docker-compose build php # 构建或者重新构建服务 $ docker-compose rm php # 删除并且停止php容器 $ docker-compose down # 停止并删除容器，网络，图像和挂载卷 配置文件 1 2 3 4 5 6 7 8 9 10 11 nginx 配置文件路径： cd /usr/local/nginx/conf/vhost mysql 安装路径 cd /etc/mysql/ php配置文件路径：php --ini [disable_functions: 禁用函数配置] php-fpm配置文件：/usr/local/php/etc/php-fpm.conf Redis 配置文件：/usr/local/redis/etc/redis.conf LNMP 日志文件 Nginx
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 # 教程 https://github.com/yeszao/dnmp # 常用命令 $ cd ~/dnmp $ docker-compose build # 镜像构建 $ docker-compose up -d # 创建并且后台运行方式启动所有容器 $ docker-compose up -d nginx php mysql # 创建并且已后台运行的方式启动nginx、php、mysql容器 $ docker-compose start php # 启动服务 $ docker-compose stop php # 停止服务 $ docker-compose restart php # 重启服务 $ docker-compose build php # 构建或者重新构建服务 $ docker-compose rm php # 删除并且停止php容器 $ docker-compose down # 停止并删除容器，网络，图像和挂载卷 怎么运行PHP项目? 新增一个站点配置文件：如smartcloud.test.conf
 " /><meta name="keywords" content="Hugo, even, zsmhub, blog, php, golang" />
 
 
@@ -47,7 +47,7 @@
   <meta property="og:title" content="PHP 开发环境之 Lnmp">
   <meta property="og:description" content="Install Linux 一键搭建 Lnmp 环境
 1 2 # 教程 https://github.com/licess/lnmp OR https://lnmp.org MacOs 一键搭建 Lnmp 环境
-1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 # 教程 https://github.com/yeszao/dnmp # 常用命令 $ cd ~/dnmp $ docker-compose build # 镜像构建 $ docker-compose up -d # 创建并且后台运行方式启动所有容器 $ docker-compose up -d nginx php mysql # 创建并且已后台运行的方式启动nginx、php、mysql容器 $ docker-compose start php # 启动服务 $ docker-compose stop php # 停止服务 $ docker-compose restart php # 重启服务 $ docker-compose build php # 构建或者重新构建服务 $ docker-compose rm php # 删除并且停止php容器 $ docker-compose down # 停止并删除容器，网络，图像和挂载卷 配置文件 1 2 3 4 5 6 7 8 9 10 11 nginx 配置文件路径： cd /usr/local/nginx/conf/vhost mysql 安装路径 cd /etc/mysql/ php配置文件路径：php --ini [disable_functions: 禁用函数配置] php-fpm配置文件：/usr/local/php/etc/php-fpm.conf Redis 配置文件：/usr/local/redis/etc/redis.conf LNMP 日志文件 Nginx">
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 # 教程 https://github.com/yeszao/dnmp # 常用命令 $ cd ~/dnmp $ docker-compose build # 镜像构建 $ docker-compose up -d # 创建并且后台运行方式启动所有容器 $ docker-compose up -d nginx php mysql # 创建并且已后台运行的方式启动nginx、php、mysql容器 $ docker-compose start php # 启动服务 $ docker-compose stop php # 停止服务 $ docker-compose restart php # 重启服务 $ docker-compose build php # 构建或者重新构建服务 $ docker-compose rm php # 删除并且停止php容器 $ docker-compose down # 停止并删除容器，网络，图像和挂载卷 怎么运行PHP项目? 新增一个站点配置文件：如smartcloud.test.conf">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
@@ -59,16 +59,16 @@
   <meta itemprop="name" content="PHP 开发环境之 Lnmp">
   <meta itemprop="description" content="Install Linux 一键搭建 Lnmp 环境
 1 2 # 教程 https://github.com/licess/lnmp OR https://lnmp.org MacOs 一键搭建 Lnmp 环境
-1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 # 教程 https://github.com/yeszao/dnmp # 常用命令 $ cd ~/dnmp $ docker-compose build # 镜像构建 $ docker-compose up -d # 创建并且后台运行方式启动所有容器 $ docker-compose up -d nginx php mysql # 创建并且已后台运行的方式启动nginx、php、mysql容器 $ docker-compose start php # 启动服务 $ docker-compose stop php # 停止服务 $ docker-compose restart php # 重启服务 $ docker-compose build php # 构建或者重新构建服务 $ docker-compose rm php # 删除并且停止php容器 $ docker-compose down # 停止并删除容器，网络，图像和挂载卷 配置文件 1 2 3 4 5 6 7 8 9 10 11 nginx 配置文件路径： cd /usr/local/nginx/conf/vhost mysql 安装路径 cd /etc/mysql/ php配置文件路径：php --ini [disable_functions: 禁用函数配置] php-fpm配置文件：/usr/local/php/etc/php-fpm.conf Redis 配置文件：/usr/local/redis/etc/redis.conf LNMP 日志文件 Nginx">
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 # 教程 https://github.com/yeszao/dnmp # 常用命令 $ cd ~/dnmp $ docker-compose build # 镜像构建 $ docker-compose up -d # 创建并且后台运行方式启动所有容器 $ docker-compose up -d nginx php mysql # 创建并且已后台运行的方式启动nginx、php、mysql容器 $ docker-compose start php # 启动服务 $ docker-compose stop php # 停止服务 $ docker-compose restart php # 重启服务 $ docker-compose build php # 构建或者重新构建服务 $ docker-compose rm php # 删除并且停止php容器 $ docker-compose down # 停止并删除容器，网络，图像和挂载卷 怎么运行PHP项目? 新增一个站点配置文件：如smartcloud.test.conf">
   <meta itemprop="datePublished" content="2019-01-01T13:55:39+08:00">
   <meta itemprop="dateModified" content="2019-01-01T13:55:39+08:00">
-  <meta itemprop="wordCount" content="1234">
+  <meta itemprop="wordCount" content="1423">
   <meta itemprop="keywords" content="Lnmp,Php">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="PHP 开发环境之 Lnmp">
   <meta name="twitter:description" content="Install Linux 一键搭建 Lnmp 环境
 1 2 # 教程 https://github.com/licess/lnmp OR https://lnmp.org MacOs 一键搭建 Lnmp 环境
-1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 # 教程 https://github.com/yeszao/dnmp # 常用命令 $ cd ~/dnmp $ docker-compose build # 镜像构建 $ docker-compose up -d # 创建并且后台运行方式启动所有容器 $ docker-compose up -d nginx php mysql # 创建并且已后台运行的方式启动nginx、php、mysql容器 $ docker-compose start php # 启动服务 $ docker-compose stop php # 停止服务 $ docker-compose restart php # 重启服务 $ docker-compose build php # 构建或者重新构建服务 $ docker-compose rm php # 删除并且停止php容器 $ docker-compose down # 停止并删除容器，网络，图像和挂载卷 配置文件 1 2 3 4 5 6 7 8 9 10 11 nginx 配置文件路径： cd /usr/local/nginx/conf/vhost mysql 安装路径 cd /etc/mysql/ php配置文件路径：php --ini [disable_functions: 禁用函数配置] php-fpm配置文件：/usr/local/php/etc/php-fpm.conf Redis 配置文件：/usr/local/redis/etc/redis.conf LNMP 日志文件 Nginx">
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 # 教程 https://github.com/yeszao/dnmp # 常用命令 $ cd ~/dnmp $ docker-compose build # 镜像构建 $ docker-compose up -d # 创建并且后台运行方式启动所有容器 $ docker-compose up -d nginx php mysql # 创建并且已后台运行的方式启动nginx、php、mysql容器 $ docker-compose start php # 启动服务 $ docker-compose stop php # 停止服务 $ docker-compose restart php # 重启服务 $ docker-compose build php # 构建或者重新构建服务 $ docker-compose rm php # 删除并且停止php容器 $ docker-compose down # 停止并删除容器，网络，图像和挂载卷 怎么运行PHP项目? 新增一个站点配置文件：如smartcloud.test.conf">
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
@@ -156,7 +156,7 @@
         <div class="post-category">
             <a href="/categories/php/"> php </a>
             </div>
-          <span class="more-meta"> 约 1234 字 </span>
+          <span class="more-meta"> 约 1423 字 </span>
           <span class="more-meta"> 预计阅读 3 分钟 </span>
         
       </div>
@@ -168,6 +168,7 @@
     <nav id="TableOfContents">
   <ul>
     <li><a href="#install">Install</a></li>
+    <li><a href="#怎么运行php项目">怎么运行PHP项目?</a></li>
     <li><a href="#配置文件">配置文件</a></li>
     <li><a href="#lnmp-日志文件">LNMP 日志文件</a></li>
     <li><a href="#other">Other</a></li>
@@ -233,6 +234,87 @@
 </div>
 </div></li>
 </ul>
+<h2 id="怎么运行php项目">怎么运行PHP项目?</h2>
+<ol>
+<li>
+<p>新增一个站点配置文件：如smartcloud.test.conf</p>
+<p>配置路径：~/dnmp/services/nginx/conf.d/smartcloud.test.conf</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">server <span class="o">{</span>
+</span></span><span class="line"><span class="cl">    listen       80<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    server_name  smartcloud.test<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    root   /www/SmartCloud/public<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    index  index.php index.html index.htm<span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    access_log /dev/null<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    error_log  /var/log/nginx/nginx.smartcloud.error.log  warn<span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    location / <span class="o">{</span>
+</span></span><span class="line"><span class="cl">        try_files <span class="nv">$uri</span> <span class="nv">$uri</span>/ /index.php?<span class="nv">$query_string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="o">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    location ~ <span class="o">[</span>^/<span class="o">]</span><span class="se">\.</span>php<span class="o">(</span>/<span class="p">|</span>$<span class="o">)</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">        fastcgi_pass   php:9000<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        include        fastcgi-php.conf<span class="p">;</span>
+</span></span><span class="line"><span class="cl">        include        fastcgi_params<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="o">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    location ~ /<span class="se">\.</span><span class="o">(</span>?!well-known<span class="o">)</span>.* <span class="o">{</span>
+</span></span><span class="line"><span class="cl">        deny all<span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="o">}</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+<li>
+<p>把域名指向本机</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo sh -c <span class="s1">&#39;echo &#34;127.0.0.1 smartcloud.test&#34; &gt;&gt; /etc/hosts&#39;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+<li>
+<p>运行测试</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">curl -i -X POST http://smartcloud.test/api/auth/login
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+</ol>
 <h2 id="配置文件">配置文件</h2>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
